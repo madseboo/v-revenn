@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Å være venn – TEMA:LIVET</title>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Barlow:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F4E9E1;
+      --purple: #5B2D8E;
+      --purple-hover: #4A246F;
+      --purple-soft: rgba(91,45,142,0.08);
+      --purple-mid: rgba(91,45,142,0.15);
+      --white: #FFFFFF;
+      --dark: #1A1A2E;
+      --mid: #5C5C78;
+      --success-bg: #E9F5EE;
+      --success-text: #1B5E38;
+      --danger-bg: #FBEAEA;
+      --danger-text: #9C1F1F;
+      --warn-bg: #FFF6E0;
+      --warn-text: #7A4D00;
+      --shadow: 0 2px 12px rgba(91,45,142,0.09);
+      --radius: 14px;
+      --radius-sm: 9px;
+      --footer-bg: #252525;
+      --coral: #D95F2B;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Barlow', sans-serif;
+      background: var(--bg);
+      color: var(--dark);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── HEADER ─── */
+    .site-header {
+      background: var(--white);
+      padding: 14px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+      position: sticky;
+      top: 0;
+      z-index: 200;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+    .logo-icon {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1px;
+    }
+    .logo-circle {
+      width: 9px;
+      height: 9px;
+      background: var(--coral);
+      border-radius: 50%;
+    }
+    .logo-heart {
+      color: var(--coral);
+      font-size: 18px;
+      line-height: 1;
+    }
+    .logo-text {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      color: var(--dark);
+      line-height: 1.05;
+    }
+    .logo-text .tema { font-size: 13px; letter-spacing: 1px; }
+    .logo-text .livet { font-size: 22px; letter-spacing: 1px; }
+    .site-nav {
+      display: flex;
+      gap: 28px;
+    }
+    .site-nav a {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: var(--dark);
+      text-decoration: none;
+      transition: color .15s;
+    }
+    .site-nav a:hover { color: var(--purple); }
+    @media (max-width: 600px) {
+      .site-nav { display: none; }
+      .site-header { padding: 14px 20px; }
+    }
+
+    /* ─── HERO ─── */
+    .page-hero {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 56px 24px 36px;
+    }
+    .breadcrumb-tag {
+      display: inline-block;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 11px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--purple);
+      background: var(--purple-soft);
+      padding: 5px 14px;
+      border-radius: 100px;
+      margin-bottom: 20px;
+    }
+    .page-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: clamp(52px, 9vw, 88px);
+      text-transform: uppercase;
+      color: var(--purple);
+      line-height: 0.92;
+      margin-bottom: 20px;
+      letter-spacing: -0.5px;
+    }
+    .page-title em {
+      font-style: italic;
+      font-weight: 900;
+    }
+    .page-desc {
+      font-size: 17px;
+      color: var(--mid);
+      max-width: 520px;
+      line-height: 1.65;
+    }
+
+    /* ─── MAIN ─── */
+    .main-container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 24px 80px;
+    }
+    .section {
+      margin-bottom: 72px;
+    }
+    .section-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 11px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--purple);
+      opacity: 0.65;
+      margin-bottom: 6px;
+    }
+    .section-heading {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: clamp(26px, 4.5vw, 40px);
+      text-transform: uppercase;
+      color: var(--purple);
+      line-height: 1;
+      margin-bottom: 24px;
+    }
+    .section-subdesc {
+      font-size: 15px;
+      color: var(--mid);
+      margin-top: -14px;
+      margin-bottom: 24px;
+    }
+
+    /* ─── DEL 1: TRAIT CARDS ─── */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    @media (max-width: 560px) {
+      .cards-grid { grid-template-columns: 1fr; }
+    }
+    @media (min-width: 561px) and (max-width: 720px) {
+      .cards-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .trait-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 20px 18px;
+      box-shadow: var(--shadow);
+    }
+    .trait-icon { font-size: 26px; margin-bottom: 10px; }
+    .trait-title {
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--purple);
+      margin-bottom: 5px;
+    }
+    .trait-desc {
+      font-size: 13px;
+      color: var(--mid);
+      line-height: 1.55;
+    }
+
+    /* ─── DEL 2: SCENARIO TABS ─── */
+    .tab-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      font-family: 'Barlow', sans-serif;
+      font-weight: 600;
+      font-size: 14px;
+      padding: 8px 16px;
+      border-radius: 100px;
+      border: none;
+      background: var(--purple-soft);
+      color: var(--purple);
+      cursor: pointer;
+      transition: all .18s;
+    }
+    .tab-btn:hover { background: var(--purple-mid); }
+    .tab-btn.active { background: var(--purple); color: var(--white); }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .scenario-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 28px 26px 20px;
+      box-shadow: var(--shadow);
+    }
+    .scenario-icon { font-size: 32px; margin-bottom: 10px; }
+    .scenario-title {
+      font-weight: 700;
+      font-size: 18px;
+      color: var(--purple);
+      margin-bottom: 6px;
+    }
+    .scenario-desc {
+      font-size: 14px;
+      color: var(--mid);
+      margin-bottom: 18px;
+      line-height: 1.55;
+    }
+    .tips-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 520px) { .tips-grid { grid-template-columns: 1fr; } }
+    .tips-box {
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+    }
+    .tips-box.do {
+      background: var(--success-bg);
+      border: 1px solid rgba(27,94,56,.15);
+    }
+    .tips-box.dont {
+      background: var(--danger-bg);
+      border: 1px solid rgba(156,31,31,.15);
+    }
+    .tips-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 9px;
+    }
+    .tips-box.do .tips-label { color: var(--success-text); }
+    .tips-box.dont .tips-label { color: var(--danger-text); }
+    .tips-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+    .tips-list li {
+      font-size: 13px;
+      line-height: 1.45;
+      display: flex;
+      gap: 7px;
+      align-items: flex-start;
+    }
+    .tips-list li::before { flex-shrink: 0; font-weight: 700; }
+    .tips-box.do .tips-list li { color: var(--success-text); }
+    .tips-box.do .tips-list li::before { content: '✓'; }
+    .tips-box.dont .tips-list li { color: var(--danger-text); }
+    .tips-box.dont .tips-list li::before { content: '✗'; }
+
+    .scenario-note {
+      border-radius: var(--radius-sm);
+      padding: 13px 16px;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+    .scenario-note.tip {
+      background: var(--purple-soft);
+      color: var(--purple);
+    }
+    .scenario-note.warning {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border-left: 3px solid #E08000;
+    }
+    .scenario-note strong { font-weight: 700; }
+
+    /* ─── DEL 3: PHRASE ACCORDIONS ─── */
+    .phrase-list { display: flex; flex-direction: column; gap: 8px; }
+    .phrase-item {
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      cursor: pointer;
+      transition: box-shadow .18s;
+    }
+    .phrase-item:hover { box-shadow: 0 4px 18px rgba(91,45,142,.14); }
+    .phrase-header {
+      padding: 15px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      user-select: none;
+    }
+    .phrase-left { display: flex; flex-direction: column; gap: 3px; }
+    .phrase-text { font-weight: 600; font-size: 15px; color: var(--dark); }
+    .phrase-tag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .5px;
+      padding: 2px 9px;
+      border-radius: 100px;
+      display: inline-block;
+      width: fit-content;
+    }
+    .phrase-tag.good   { background: var(--success-bg); color: var(--success-text); }
+    .phrase-tag.caution { background: var(--warn-bg); color: var(--warn-text); }
+    .phrase-tag.bad    { background: var(--danger-bg); color: var(--danger-text); }
+
+    .phrase-toggle {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--purple-soft);
+      color: var(--purple);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 300;
+      flex-shrink: 0;
+      transition: transform .2s, background .2s;
+      line-height: 1;
+    }
+    .phrase-item.open .phrase-toggle { transform: rotate(45deg); background: var(--purple-mid); }
+    .phrase-body {
+      display: none;
+      padding: 0 18px 16px;
+      font-size: 14px;
+      color: var(--mid);
+      line-height: 1.6;
+      border-top: 1px solid rgba(0,0,0,.06);
+      padding-top: 13px;
+    }
+    .phrase-item.open .phrase-body { display: block; }
+
+    /* ─── DEL 4: HELP CARDS ─── */
+    .help-tagline {
+      font-size: 16px;
+      font-style: italic;
+      color: var(--purple);
+      font-weight: 600;
+      margin-bottom: 22px;
+    }
+    .help-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    @media (max-width: 520px) { .help-grid { grid-template-columns: 1fr; } }
+    .help-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 20px 18px;
+      box-shadow: var(--shadow);
+    }
+    .help-card-title {
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--purple);
+      margin-bottom: 6px;
+    }
+    .help-card-desc {
+      font-size: 13px;
+      color: var(--mid);
+      line-height: 1.55;
+    }
+
+    /* ─── DEL 5: QUIZ ─── */
+    .quiz-wrap {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 30px 28px;
+      box-shadow: var(--shadow);
+    }
+    .quiz-progress-row {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 26px;
+    }
+    .qbar {
+      flex: 1;
+      height: 4px;
+      background: rgba(91,45,142,.12);
+      border-radius: 2px;
+      transition: background .35s;
+    }
+    .qbar.done { background: var(--purple); }
+    .quiz-q {
+      font-weight: 700;
+      font-size: 18px;
+      color: var(--dark);
+      margin-bottom: 18px;
+      line-height: 1.35;
+    }
+    .quiz-options { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+    .quiz-opt {
+      width: 100%;
+      text-align: left;
+      padding: 13px 18px;
+      background: var(--purple-soft);
+      border: 2px solid transparent;
+      border-radius: var(--radius-sm);
+      font-family: 'Barlow', sans-serif;
+      font-size: 14px;
+      color: var(--dark);
+      cursor: pointer;
+      transition: all .15s;
+      line-height: 1.4;
+    }
+    .quiz-opt:hover:not(:disabled) { background: var(--purple-mid); border-color: rgba(91,45,142,.2); }
+    .quiz-opt:disabled { cursor: default; }
+    .quiz-opt.correct { background: var(--success-bg); border-color: rgba(27,94,56,.4); color: var(--success-text); }
+    .quiz-opt.wrong   { background: var(--danger-bg);  border-color: rgba(156,31,31,.4); color: var(--danger-text); }
+
+    .quiz-feedback {
+      border-radius: var(--radius-sm);
+      padding: 13px 16px;
+      font-size: 14px;
+      line-height: 1.55;
+      display: none;
+      margin-bottom: 14px;
+    }
+    .quiz-feedback.correct { background: var(--success-bg); color: var(--success-text); display: block; }
+    .quiz-feedback.wrong   { background: var(--danger-bg);  color: var(--danger-text);  display: block; }
+
+    .quiz-counter {
+      font-size: 13px;
+      color: var(--mid);
+      text-align: right;
+      margin-bottom: 8px;
+    }
+
+    .btn-purple {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--purple);
+      color: var(--white);
+      border: none;
+      border-radius: 100px;
+      padding: 12px 26px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background .18s;
+    }
+    .btn-purple:hover { background: var(--purple-hover); }
+
+    .quiz-result { text-align: center; padding: 10px 0 6px; }
+    .quiz-result-score {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: 64px;
+      color: var(--purple);
+      line-height: 1;
+    }
+    .quiz-result-msg {
+      font-size: 16px;
+      color: var(--mid);
+      margin: 8px 0 24px;
+    }
+
+    /* ─── RESOURCES ─── */
+    .resources-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    @media (max-width: 520px) { .resources-grid { grid-template-columns: 1fr; } }
+    .resource-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 18px 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      gap: 13px;
+      align-items: flex-start;
+    }
+    .resource-icon { font-size: 26px; flex-shrink: 0; }
+    .resource-title { font-weight: 700; font-size: 14px; color: var(--purple); margin-bottom: 4px; }
+    .resource-desc { font-size: 13px; color: var(--mid); line-height: 1.5; }
+
+    /* ─── FOOTER ─── */
+    .site-footer {
+      background: var(--footer-bg);
+      padding: 36px 32px;
+    }
+    .footer-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .footer-logo .logo-text .tema,
+    .footer-logo .logo-text .livet { color: rgba(255,255,255,.85); }
+    .footer-logo .logo-circle,
+    .footer-logo .logo-heart { opacity: .6; }
+    .footer-credit { font-size: 13px; color: rgba(255,255,255,.4); }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <a href="https://temalivet.no" class="logo">
+    <div class="logo-icon">
+      <div class="logo-circle"></div>
+      <div class="logo-heart">♥</div>
+    </div>
+    <div class="logo-text">
+      <div class="tema">TEMA:</div>
+      <div class="livet">LIVET</div>
+    </div>
+  </a>
+  <nav class="site-nav">
+    <a href="https://temalivet.no">Forsiden</a>
+    <a href="https://temalivet.no/omoss/">Om Tema:Livet</a>
+    <a href="https://temalivet.no/kontakt-oss/">Kontakt oss</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<div class="page-hero">
+  <div class="breadcrumb-tag">Å VÆRE VENN</div>
+  <h1 class="page-title">Hva gjør deg til<br>en <em>god venn?</em></h1>
+  <p class="page-desc">Et interaktivt verktøy om vennskap, aktiv lytting og hva du kan gjøre når noen du er glad i sliter.</p>
+</div>
+
+<!-- MAIN -->
+<main class="main-container">
+
+  <!-- DEL 1 -->
+  <section class="section">
+    <div class="section-label">Del 1</div>
+    <h2 class="section-heading">Hva kjennetegner et godt vennskap?</h2>
+    <div class="cards-grid">
+      <div class="trait-card">
+        <div class="trait-icon">👂</div>
+        <div class="trait-title">Lytter uten å dømme</div>
+        <div class="trait-desc">En god venn lar deg snakke ferdig og prøver å forstå – ikke bare gi svar.</div>
+      </div>
+      <div class="trait-card">
+        <div class="trait-icon">🔒</div>
+        <div class="trait-title">Er til å stole på</div>
+        <div class="trait-desc">Det du deler forblir mellom dere. Tillit er fundamentet i ethvert vennskap.</div>
+      </div>
+      <div class="trait-card">
+        <div class="trait-icon">⚖️</div>
+        <div class="trait-title">Gir og tar</div>
+        <div class="trait-desc">Vennskap er ikke alltid 50/50, men over tid skal begge parter føle seg sett.</div>
+      </div>
+      <div class="trait-card">
+        <div class="trait-icon">💬</div>
+        <div class="trait-title">Tør å si det vanskelige</div>
+        <div class="trait-desc">En ekte venn sier ifra – med varme – når noe ikke stemmer.</div>
+      </div>
+      <div class="trait-card">
+        <div class="trait-icon">🌱</div>
+        <div class="trait-title">Gir rom til å vokse</div>
+        <div class="trait-desc">Du skal ikke passe inn i en boks. En god venn heier på at du blir mer deg selv.</div>
+      </div>
+      <div class="trait-card">
+        <div class="trait-icon">🛟</div>
+        <div class="trait-title">Er der i det vanskelige</div>
+        <div class="trait-desc">Det er lett å være venn i medgang. Det som teller er hvem som stiller opp når det stormer.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEL 2 -->
+  <section class="section">
+    <div class="section-label">Del 2</div>
+    <h2 class="section-heading">Hva gjør du når vennen sliter?</h2>
+    <div class="tab-row" role="tablist">
+      <button class="tab-btn active" onclick="switchTab(0)" role="tab">😔 Vennen er lei seg</button>
+      <button class="tab-btn" onclick="switchTab(1)" role="tab">😰 Angst og press</button>
+      <button class="tab-btn" onclick="switchTab(2)" role="tab">🚪 Utenforskap</button>
+      <button class="tab-btn" onclick="switchTab(3)" role="tab">💥 Konflikt mellom venner</button>
+      <button class="tab-btn" onclick="switchTab(4)" role="tab">🕯️ Sorg og tap</button>
+    </div>
+
+    <!-- Panel 0 -->
+    <div class="tab-panel active" id="panel-0">
+      <div class="scenario-card">
+        <div class="scenario-icon">😔</div>
+        <div class="scenario-title">Vennen din er lei seg – uten å si hvorfor</div>
+        <div class="scenario-desc">Du merker at noe er galt. Vennen svarer kort, virker fraværende og trekker seg unna. Du vet ikke hva som har skjedd.</div>
+        <div class="tips-grid">
+          <div class="tips-box do">
+            <div class="tips-label">Dette hjelper</div>
+            <ul class="tips-list">
+              <li>Spør åpent: «Jeg merker du virker litt nede – er alt OK?»</li>
+              <li>Aksepter «jeg vet ikke» som et ærlig svar</li>
+              <li>Si at du er der, uten å kreve forklaring</li>
+              <li>Foreslå noe dere kan gjøre sammen – uten press</li>
+            </ul>
+          </div>
+          <div class="tips-box dont">
+            <div class="tips-label">Unngå dette</div>
+            <ul class="tips-list">
+              <li>Mas ikke med «hva er det egentlig?»</li>
+              <li>Ikke si «alle har det vondt innimellom»</li>
+              <li>Ikke gi råd med en gang – lytt først</li>
+              <li>Ikke forsvinne fordi det er ubehagelig</li>
+            </ul>
+          </div>
+        </div>
+        <div class="scenario-note tip">
+          <strong>💡 Huskeregel:</strong> Du trenger ikke løse problemet. Du trenger bare å la vennen din vite at du ser dem.
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel 1 -->
+    <div class="tab-panel" id="panel-1">
+      <div class="scenario-card">
+        <div class="scenario-icon">😰</div>
+        <div class="scenario-title">Vennen din forteller om angst og prestasjonspress</div>
+        <div class="scenario-desc">Vennen din sier at hen gruer seg til alt, ikke klarer å sove og føler seg utilstrekkelig hele tiden.</div>
+        <div class="tips-grid">
+          <div class="tips-box do">
+            <div class="tips-label">Dette hjelper</div>
+            <ul class="tips-list">
+              <li>Lytt uten å bagatellisere: «Det høres veldig tungt ut»</li>
+              <li>Valider følelsen: «Det gir mening at du har det sånn»</li>
+              <li>Spør hva som hjelper: «Er det noe jeg kan gjøre?»</li>
+              <li>Nevn helsesykepleier på skolen som en mulighet</li>
+            </ul>
+          </div>
+          <div class="tips-box dont">
+            <div class="tips-label">Unngå dette</div>
+            <ul class="tips-list">
+              <li>Ikke si «ta det med ro» eller «det ordner seg»</li>
+              <li>Ikke sammenligne med egne problemer</li>
+              <li>Ikke press på «hvorfor føler du det sånn?»</li>
+              <li>Ikke late som det ikke er alvorlig</li>
+            </ul>
+          </div>
+        </div>
+        <div class="scenario-note tip">
+          <strong>💡 Huskeregel:</strong> Angst er ekte. Det er ikke svakhet – det er noe som trenger oppmerksomhet. Din rolle er å normalisere at hen søker hjelp.
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel 2 -->
+    <div class="tab-panel" id="panel-2">
+      <div class="scenario-card">
+        <div class="scenario-icon">🚪</div>
+        <div class="scenario-title">Vennen føler seg utenfor – kanskje i vennegjengen</div>
+        <div class="scenario-desc">Vennen din sier at hen ikke passer inn, at ingen egentlig liker dem, og at det hadde vært like greit om de ikke var der.</div>
+        <div class="tips-grid">
+          <div class="tips-box do">
+            <div class="tips-label">Dette hjelper</div>
+            <ul class="tips-list">
+              <li>Ta det alvorlig – spesielt den siste setningen</li>
+              <li>Si tydelig: «Jeg er glad for at du finnes»</li>
+              <li>Spør direkte: «Tenker du noen ganger på å skade deg selv?»</li>
+              <li>Si ifra til en voksen hvis du er bekymret</li>
+            </ul>
+          </div>
+          <div class="tips-box dont">
+            <div class="tips-label">Unngå dette</div>
+            <ul class="tips-list">
+              <li>Ikke si «det er du som overdriver»</li>
+              <li>Ikke ignorer kommentaren om å ikke være der</li>
+              <li>Ikke lov å holde noe hemmelig du ikke kan holde</li>
+              <li>Ikke gå alene med bekymringen</li>
+            </ul>
+          </div>
+        </div>
+        <div class="scenario-note warning">
+          <strong>🚨 Viktig:</strong> Kommentarer om å «ikke finnes» eller «forsvinne» skal alltid tas på alvor. Det er ikke drama – det er et signal.
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel 3 -->
+    <div class="tab-panel" id="panel-3">
+      <div class="scenario-card">
+        <div class="scenario-icon">💥</div>
+        <div class="scenario-title">Det er konflikt i vennegjengen og du er i midten</div>
+        <div class="scenario-desc">To venner er uenige og begge vil at du skal ta deres side. Du er sliten og vil ikke miste noen av dem.</div>
+        <div class="tips-grid">
+          <div class="tips-box do">
+            <div class="tips-label">Dette hjelper</div>
+            <ul class="tips-list">
+              <li>Lytt til begge uten å love lojalitet</li>
+              <li>Si klart: «Jeg vil ikke velge side»</li>
+              <li>Oppmutre til at de snakker med hverandre</li>
+              <li>Sett grenser for din egen del: «Dette tapper meg»</li>
+            </ul>
+          </div>
+          <div class="tips-box dont">
+            <div class="tips-label">Unngå dette</div>
+            <ul class="tips-list">
+              <li>Ikke spre det den ene sier til den andre</li>
+              <li>Ikke late som du er nøytral hvis du ikke er det</li>
+              <li>Ikke la det gå ut over din egen psykiske helse</li>
+              <li>Ikke ta ansvar for at de to forsoner seg</li>
+            </ul>
+          </div>
+        </div>
+        <div class="scenario-note tip">
+          <strong>💡 Huskeregel:</strong> Det er ikke din konflikt å løse. Du kan bry deg om begge uten å bli meglerens offer.
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel 4 -->
+    <div class="tab-panel" id="panel-4">
+      <div class="scenario-card">
+        <div class="scenario-icon">🕯️</div>
+        <div class="scenario-title">Vennen din har mistet noen</div>
+        <div class="scenario-desc">En i familien har dødd. Vennen virker nummen, eller gråter mye, eller later som ingenting har skjedd.</div>
+        <div class="tips-grid">
+          <div class="tips-box do">
+            <div class="tips-label">Dette hjelper</div>
+            <ul class="tips-list">
+              <li>Si noe – det er bedre enn ingenting: «Jeg vet ikke hva jeg skal si, men jeg er her»</li>
+              <li>Bruk navnet på den som er borte</li>
+              <li>Tilby konkret hjelp: «Vil du at jeg følger deg i dag?»</li>
+              <li>Sjekk inn jevnlig – sorg varer lenge</li>
+            </ul>
+          </div>
+          <div class="tips-box dont">
+            <div class="tips-label">Unngå dette</div>
+            <ul class="tips-list">
+              <li>Ikke si «alt skjer av en grunn»</li>
+              <li>Ikke si «hen hadde det bra» eller «er i en bedre plass»</li>
+              <li>Ikke unngå temaet fordi det er ubehagelig</li>
+              <li>Ikke forsvinne etter den første uken</li>
+            </ul>
+          </div>
+        </div>
+        <div class="scenario-note tip">
+          <strong>💡 Huskeregel:</strong> De fleste sørgende sier at det som hjelper mest er at noen sier noe – hva som helst – og er til stede over tid.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEL 3 -->
+  <section class="section">
+    <div class="section-label">Del 3</div>
+    <h2 class="section-heading">Ord som faktisk hjelper</h2>
+    <p class="section-subdesc">Trykk på setningene for å forstå hvorfor de virker – eller ikke virker.</p>
+    <div class="phrase-list">
+      <div class="phrase-item" onclick="togglePhrase(this)">
+        <div class="phrase-header">
+          <div class="phrase-left">
+            <div class="phrase-text">«Jeg er her for deg.»</div>
+            <span class="phrase-tag good">Tilstedeværelse</span>
+          </div>
+          <div class="phrase-toggle">+</div>
+        </div>
+        <div class="phrase-body">Enkelt og kraftfullt. Du trenger ikke si mer. Å vite at noen er der, uten krav eller agenda, er det mange trenger mest når de sliter.</div>
+      </div>
+      <div class="phrase-item" onclick="togglePhrase(this)">
+        <div class="phrase-header">
+          <div class="phrase-left">
+            <div class="phrase-text">«Jeg forstår akkurat hvordan du har det.»</div>
+            <span class="phrase-tag caution">Vær forsiktig med denne</span>
+          </div>
+          <div class="phrase-toggle">+</div>
+        </div>
+        <div class="phrase-body">Velmenende – men det stemmer sjelden. Vi kan aldri fullt ut forstå en annens opplevelse. Prøv heller: «Det høres veldig tungt ut» – det validerer uten å overdrive.</div>
+      </div>
+      <div class="phrase-item" onclick="togglePhrase(this)">
+        <div class="phrase-header">
+          <div class="phrase-left">
+            <div class="phrase-text">«Det høres vanskelig ut. Vil du fortelle mer?»</div>
+            <span class="phrase-tag good">Aktiv lytting</span>
+          </div>
+          <div class="phrase-toggle">+</div>
+        </div>
+        <div class="phrase-body">Du validerer følelsen uten å vurdere om den er «riktig». Og du inviterer uten å presse. Dette er aktiv lytting i praksis – en av de kraftigste tingene du kan gjøre.</div>
+      </div>
+      <div class="phrase-item" onclick="togglePhrase(this)">
+        <div class="phrase-header">
+          <div class="phrase-left">
+            <div class="phrase-text">«Ta deg sammen, det er ikke så farlig.»</div>
+            <span class="phrase-tag bad">Unngå denne</span>
+          </div>
+          <div class="phrase-toggle">+</div>
+        </div>
+        <div class="phrase-body">Dette avviser følelsen og sender signalet om at det er noe galt med personen. Selv om du vil oppmuntre, vil dette som regel gjøre vondt verre. Det lukker samtalen – ikke åpner den.</div>
+      </div>
+      <div class="phrase-item" onclick="togglePhrase(this)">
+        <div class="phrase-header">
+          <div class="phrase-left">
+            <div class="phrase-text">«Hva trenger du fra meg akkurat nå?»</div>
+            <span class="phrase-tag good">Gull</span>
+          </div>
+          <div class="phrase-toggle">+</div>
+        </div>
+        <div class="phrase-body">En undervurdert setning. Noen vil bare snakke. Andre vil ha råd. Andre igjen vil bare at du er til stede. Å spørre viser respekt for hva den andre faktisk trenger – og slipper deg for å gjette.</div>
+      </div>
+      <div class="phrase-item" onclick="togglePhrase(this)">
+        <div class="phrase-header">
+          <div class="phrase-left">
+            <div class="phrase-text">«Jeg synes du burde prøve å...»</div>
+            <span class="phrase-tag caution">Vær forsiktig</span>
+          </div>
+          <div class="phrase-toggle">+</div>
+        </div>
+        <div class="phrase-body">Råd er ikke alltid det folk trenger. Noen ganger er det riktig – men spør gjerne først: «Vil du at jeg kommer med noen innspill?» Å gi råd uten å bli bedt om det kan føles avvisende.</div>
+      </div>
+      <div class="phrase-item" onclick="togglePhrase(this)">
+        <div class="phrase-header">
+          <div class="phrase-left">
+            <div class="phrase-text">«Er du trygg?»</div>
+            <span class="phrase-tag good">Tør å spørre</span>
+          </div>
+          <div class="phrase-toggle">+</div>
+        </div>
+        <div class="phrase-body">Mange er redde for å spørre dette fordi de tror det planter en idé. Det gjør det ikke. Forskning viser at å spørre direkte om noen har det trygt faktisk hjelper – det gir personen tillatelse til å si sannheten.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEL 4 -->
+  <section class="section">
+    <div class="section-label">Del 4</div>
+    <h2 class="section-heading">Når hjelperollen blir for tung</h2>
+    <p class="help-tagline">Det er ikke din jobb å fikse vennen din. Det er din jobb å bry deg.</p>
+    <div class="help-grid">
+      <div class="help-card">
+        <div class="help-card-title">🔋 Pass på deg selv</div>
+        <div class="help-card-desc">Du kan ikke helle av en tom kopp. Å sette grenser for hva du orker er ikke svik – det er nødvendig.</div>
+      </div>
+      <div class="help-card">
+        <div class="help-card-title">🔗 Du er ikke terapeuten</div>
+        <div class="help-card-desc">En venn kan lytte og støtte, men alvorlige problemer trenger faglig hjelp. Det å si det er å bry seg mer, ikke mindre.</div>
+      </div>
+      <div class="help-card">
+        <div class="help-card-title">🗣️ Si ifra til en voksen</div>
+        <div class="help-card-desc">Hvis du er bekymret for at noen vil skade seg selv, er det ikke sladring å si ifra. Det er det modigste du kan gjøre.</div>
+      </div>
+      <div class="help-card">
+        <div class="help-card-title">💛 Du er ikke alene heller</div>
+        <div class="help-card-desc">Å støtte noen som sliter er krevende. Du trenger kanskje noen å snakke med selv. Det er lov.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEL 5 -->
+  <section class="section">
+    <div class="section-label">Del 5</div>
+    <h2 class="section-heading">Test deg selv</h2>
+    <p class="section-subdesc">Hva ville du gjort? Velg svaret du mener er best.</p>
+    <div class="quiz-wrap">
+      <div class="quiz-progress-row" id="qProgress"></div>
+      <div id="quizContent"></div>
+    </div>
+  </section>
+
+  <!-- RESOURCES -->
+  <section class="section" style="margin-bottom:0">
+    <div class="section-label">Ressurser</div>
+    <h2 class="section-heading">Hvem kan hjelpe?</h2>
+    <div class="resources-grid">
+      <div class="resource-card">
+        <div class="resource-icon">🧑‍⚕️</div>
+        <div>
+          <div class="resource-title">Helsesykepleier på skolen</div>
+          <div class="resource-desc">Den første og laveste terskelen. Du trenger ingen grunn – du kan bare stikke innom.</div>
+        </div>
+      </div>
+      <div class="resource-card">
+        <div class="resource-icon">📞</div>
+        <div>
+          <div class="resource-title">Kors på halsen – 800 33 321</div>
+          <div class="resource-desc">Gratis, anonym chattetjeneste for barn og unge. Åpen alle dager.</div>
+        </div>
+      </div>
+      <div class="resource-card">
+        <div class="resource-icon">💬</div>
+        <div>
+          <div class="resource-title">Mental Helse hjelpetelefon – 116 123</div>
+          <div class="resource-desc">For alle som trenger noen å snakke med, hele døgnet.</div>
+        </div>
+      </div>
+      <div class="resource-card">
+        <div class="resource-icon">🚨</div>
+        <div>
+          <div class="resource-title">Noen er i fare akkurat nå?</div>
+          <div class="resource-desc">Ring 113 eller bli hos personen til hjelp kommer. Du gjør det rette.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <a href="https://temalivet.no" class="logo footer-logo">
+      <div class="logo-icon">
+        <div class="logo-circle"></div>
+        <div class="logo-heart">♥</div>
+      </div>
+      <div class="logo-text">
+        <div class="tema">TEMA:</div>
+        <div class="livet">LIVET</div>
+      </div>
+    </a>
+    <div class="footer-credit">Del av TEMA:LIVET – temalivet.no · Rådet for psykisk helse</div>
+  </div>
+</footer>
+
+<script>
+  // ── TAB SWITCHING ──
+  function switchTab(idx) {
+    document.querySelectorAll('.tab-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
+    document.querySelectorAll('.tab-panel').forEach((p, i) => p.classList.toggle('active', i === idx));
+  }
+
+  // ── PHRASE ACCORDIONS ──
+  function togglePhrase(el) {
+    el.classList.toggle('open');
+  }
+
+  // ── QUIZ ──
+  const questions = [
+    {
+      q: 'Vennen din sier: «Jeg orker ikke mer.» Hva gjør du?',
+      opts: [
+        'Sier «det ordner seg, bare vent»',
+        'Spør direkte: «Tenker du på å skade deg selv?»',
+        'Endrer tema for å muntre opp',
+        'Sier at du også har det vanskelig for tida'
+      ],
+      correct: 1,
+      feedback: '✅ Å spørre direkte er det riktige. Det er ikke farlig – det er modig og omsorgsfult. En direkte spørring åpner for ærlighet.'
+    },
+    {
+      q: 'Vennen forteller noe veldig personlig og ber deg om å ikke si det til noen. Hva lover du?',
+      opts: [
+        'Lover å holde det hemmelig, uansett hva',
+        'Sier at du vil holde det for deg selv, men at hvis du er bekymret for sikkerheten deres, må du si ifra',
+        'Sier ingenting og endrer tema',
+        'Forteller det til en annen venn med én gang'
+      ],
+      correct: 1,
+      feedback: '✅ Du kan ikke love ubetinget taushet om noe du ikke vet hva er. Det er ærlig og riktig å si at du bryr deg nok til å si ifra hvis det er nødvendig.'
+    },
+    {
+      q: 'Du merker at vennen trekker seg unna og ser nedstemt ut. Hva gjør du?',
+      opts: [
+        'Venter til hen tar kontakt – du vil ikke mase',
+        'Sender en melding: «Hei, jeg tenker på deg. Alt OK?»',
+        'Spør alle andre venner hva de tror er galt',
+        'Bestemmer deg for at det sikkert er noe hjemme'
+      ],
+      correct: 1,
+      feedback: '✅ En enkel melding sier: «Du er ikke usynlig for meg.» Det koster deg lite og kan bety enormt mye for den som sliter.'
+    },
+    {
+      q: 'Du støtter en venn som har det vanskelig, og begynner å merke at det tapper deg. Hva gjør du?',
+      opts: [
+        'Fortsetter å gi alt – vennen trenger deg',
+        'Slutter å svare på meldinger',
+        'Setter grenser og snakker med noen selv om hvordan du har det',
+        'Sier til vennen at du er lei av problemene deres'
+      ],
+      correct: 2,
+      feedback: '✅ Du er ikke til nytte for noen hvis du selv går tom. Å ta vare på deg selv er en forutsetning for å ta vare på andre.'
+    },
+    {
+      q: 'Hva er aktiv lytting?',
+      opts: [
+        'Å gi gode råd så fort som mulig',
+        'Å lytte mens du sjekker mobilen',
+        'Å være til stede, stille åpne spørsmål og la den andre snakke ferdig uten å avbryte',
+        'Å si «jeg forstår» til alt den andre sier'
+      ],
+      correct: 2,
+      feedback: '✅ Aktiv lytting handler om å gi full oppmerksomhet, vise at du hører, og la personen snakke ferdig – uten å planlegge svaret ditt mens de snakker.'
+    }
+  ];
+
+  let currentQ = 0;
+  let score = 0;
+  let answered = false;
+
+  function renderProgress() {
+    const el = document.getElementById('qProgress');
+    el.innerHTML = questions.map((_, i) => `<div class="qbar${i < currentQ ? ' done' : ''}"></div>`).join('');
+  }
+
+  function renderQuestion() {
+    answered = false;
+    const q = questions[currentQ];
+    const content = document.getElementById('quizContent');
+    content.innerHTML = `
+      <div class="quiz-counter">${currentQ + 1} / ${questions.length}</div>
+      <div class="quiz-q">${q.q}</div>
+      <div class="quiz-options" id="opts">
+        ${q.opts.map((o, i) => `<button class="quiz-opt" onclick="answerQ(${i})">${o}</button>`).join('')}
+      </div>
+      <div class="quiz-feedback" id="qFeedback"></div>
+      <div id="qNext"></div>
+    `;
+    renderProgress();
+  }
+
+  function answerQ(idx) {
+    if (answered) return;
+    answered = true;
+    const q = questions[currentQ];
+    const opts = document.querySelectorAll('.quiz-opt');
+    opts.forEach(o => o.disabled = true);
+    opts[idx].classList.add(idx === q.correct ? 'correct' : 'wrong');
+    if (idx !== q.correct) opts[q.correct].classList.add('correct');
+    if (idx === q.correct) score++;
+
+    const fb = document.getElementById('qFeedback');
+    fb.textContent = q.feedback;
+    fb.className = 'quiz-feedback ' + (idx === q.correct ? 'correct' : 'wrong');
+
+    const next = document.getElementById('qNext');
+    if (currentQ < questions.length - 1) {
+      next.innerHTML = `<button class="btn-purple" onclick="nextQ()">Neste spørsmål →</button>`;
+    } else {
+      next.innerHTML = `<button class="btn-purple" onclick="showResult()">Se resultatet →</button>`;
+    }
+  }
+
+  function nextQ() {
+    currentQ++;
+    renderQuestion();
+  }
+
+  function showResult() {
+    currentQ = questions.length;
+    renderProgress();
+    const msg = score === 5
+      ? 'Du vet hva det vil si å være en god venn. 🏆'
+      : score >= 3
+      ? 'Bra jobba! Du har gode instinkter.'
+      : 'Bra at du tok testen – du har lært noe viktig i dag.';
+    document.getElementById('quizContent').innerHTML = `
+      <div class="quiz-result">
+        <div class="quiz-result-score">${score}/5</div>
+        <div class="quiz-result-msg">${msg}</div>
+        <button class="btn-purple" onclick="resetQuiz()">Ta quizen igjen</button>
+      </div>
+    `;
+  }
+
+  function resetQuiz() {
+    currentQ = 0;
+    score = 0;
+    renderQuestion();
+  }
+
+  // Init
+  renderQuestion();
+</script>
+</body>
+</html>
